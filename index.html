@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Balaji Foods — Diwali Delights</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Authentic Maharashtrian Diwali snacks made with pure ghee. Order premium Chivda, Ladoo, and Gift Boxes." />
+  
+  <!-- Fonts: Playfair Display for headings, Poppins for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Premium "Royal Indian" Design System */
+    :root {
+      --saffron: #E37340;
+      --saffron-dark: #C95B28;
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --crimson: #8A1C14;
+      --off-white: #FDFBF7;
+      --text-dark: #2C1A14;
+      --text-light: #FDFBF7;
+      --glass-bg: rgba(253, 251, 247, 0.85);
+      --glass-border: rgba(212, 175, 55, 0.3);
+      --shadow: 0 8px 32px 0 rgba(138, 28, 20, 0.15);
+      
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      background-color: var(--off-white);
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--crimson); }
+    p { line-height: 1.6; }
+    
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--glass-border);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--crimson);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo i { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.3s;
+      display: none; /* Hidden on mobile */
+    }
+    @media(min-width: 768px) { .nav-links a { display: block; } }
+    .nav-links a:hover { color: var(--saffron); }
+    
+    .nav-actions {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+    .icon-btn {
+      background: none; border: none;
+      font-size: 1.2rem;
+      color: var(--crimson);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s;
+    }
+    .icon-btn:hover { transform: scale(1.1); }
+    .cart-badge {
+      position: absolute;
+      top: -8px; right: -8px;
+      background: var(--saffron);
+      color: white;
+      font-size: 0.7rem;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: flex; justify-content: center; align-items: center;
+      font-weight: bold;
+    }
+
+    /* Base Buttons */
+    .btn {
+      background: linear-gradient(135deg, var(--crimson), var(--saffron-dark));
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(227, 115, 64, 0.3);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(227, 115, 64, 0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--crimson);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: var(--gold);
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 100px 5% 50px;
+      background: radial-gradient(circle at center, #2C1A14 0%, #110A08 100%);
+    }
+    #bg-canvas {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 1;
+      opacity: 0.8;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 30px;
+      max-width: 1200px;
+    }
+    @media(min-width: 900px) {
+      .hero-content { flex-direction: row; text-align: left; }
+    }
+    .hero-text { flex: 1; color: var(--text-light); }
+    .hero-text h1 { color: var(--gold); font-size: 3.5rem; line-height: 1.1; margin-bottom: 15px;}
+    .hero-text h1 span { color: var(--saffron); }
+    .hero-text p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 25px; }
+    .hero-image-wrapper {
+      flex: 1;
+      position: relative;
+      width: 100%; max-width: 500px;
+    }
+    .hero-image {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      border: 2px solid var(--gold);
+      object-fit: cover;
+      aspect-ratio: 4/3;
+    }
+    .floating-badge {
+      position: absolute;
+      bottom: -20px; left: -20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      padding: 15px 25px;
+      border-radius: 15px;
+      border: 1px solid var(--gold);
+      color: var(--crimson);
+      font-weight: bold;
+      box-shadow: var(--shadow);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Section Styles */
+    section { padding: 80px 5%; }
+    .section-header { text-align: center; margin-bottom: 50px; }
+    .section-header h2 { font-size: 2.5rem; margin-bottom: 10px; }
+    .section-divider {
+      width: 60px; height: 3px; background: var(--gold); margin: 0 auto;
+    }
+
+    /* Story Section */
+    .story-section { background: var(--off-white); }
+    .story-grid {
+      display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; max-width: 1000px; margin: 0 auto;
+    }
+    @media(min-width: 768px) { .story-grid { grid-template-columns: 1fr 1fr; } }
+    .story-icon { font-size: 2.5rem; color: var(--saffron); margin-bottom: 15px; }
+
+    /* Products Menu */
+    .menu-section { background: rgba(243, 229, 171, 0.2); }
+    .tabs {
+      display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent; border: 2px solid var(--saffron);
+      color: var(--saffron-dark); font-family: var(--font-body); font-weight: 600;
+      padding: 8px 20px; border-radius: 20px; cursor: pointer; transition: 0.3s;
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--saffron); color: white; }
+
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    h3 {
+       font-family: 'Poppins', sans-serif !important;
+       font-weight: 500 !important;
+    }
+    .product-card {
+      background: white; border-radius: 15px; overflow: hidden;
+      box-shadow: var(--shadow); transition: transform 0.3s;
+      border: 1px solid rgba(0,0,0,0.05); position: relative;
+    }
+    .product-card:hover { transform: translateY(-5px); }
+    .product-img {
+      width: 100%; height: 220px; object-fit: cover;
+    }
+    .product-info { padding: 20px; text-align: center; }
+    .product-title {
+        color: var(--crimson); font-size: 1.3rem; margin-bottom: 10px; 
+    }
+    .product-desc { font-size: 0.9rem; color: #666; margin-bottom: 15px; }
+    .product-price { font-weight: 600; color: var(--saffron-dark); font-size: 1.2rem; margin-bottom: 15px; display: block;}
+    .add-to-cart-btn { width: 100%; border-radius: 10px; }
+
+    /* Testimonials */
+    .testimonials { background: var(--crimson); color: white; text-align: center; }
+    .testimonials h2 { color: var(--gold); }
+    .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; }
+    .test-card { background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px; border: 1px solid rgba(212,175,55,0.2); }
+    .stars { color: var(--gold); margin-bottom: 10px; }
+
+    /* Footer */
+    footer { background: var(--text-dark); color: white; text-align: center; padding: 40px 5% 20px; }
+    .footer-logo { font-size: 2rem; color: var(--gold); margin-bottom: 10px; font-family: var(--font-heading); }
+    
+    /* Overlays (Cart & Tracking) */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+      display: flex; justify-content: flex-end;
+    }
+    .overlay.active { opacity: 1; pointer-events: auto; }
+    
+    .side-panel {
+      width: 100%; max-width: 400px; background: var(--off-white);
+      height: 100vh; transform: translateX(100%); transition: transform 0.3s ease;
+      display: flex; flex-direction: column; box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+    }
+    .overlay.active .side-panel { transform: translateX(0); }
+    
+    .panel-header {
+      padding: 20px; background: var(--crimson); color: white; display: flex; justify-content: space-between; align-items: center;
+    }
+    .panel-header h2 { color: white; margin: 0; font-size: 1.5rem; }
+    .close-btn { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+    
+    .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+    .cart-item {
+      display: flex; align-items: center; gap: 15px; margin-bottom: 15px;
+      background: white; padding: 10px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+    .cart-item-info { flex: 1; }
+    .cart-item-title { font-weight: 600; font-size: 0.95rem; color: var(--text-dark); }
+    .cart-item-price { color: var(--saffron); font-size: 0.9rem; }
+    .qty-controls { display: flex; align-items: center; gap: 10px; margin-top: 5px; }
+    .qty-btn { background: #eee; border: none; width: 24px; height: 24px; border-radius: 4px; cursor: pointer; }
+    .remove-btn { color: #aaa; cursor: pointer; border: none; background: none; }
+    .remove-btn:hover { color: var(--crimson); }
+
+    .cart-footer { padding: 20px; background: white; border-top: 1px solid #eee; }
+    .cart-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; margin-bottom: 15px; }
+    
+    /* Address Form inside Cart */
+    #delivery-form { display: none; margin-bottom: 15px; }
+    #delivery-form input, #delivery-form textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: var(--font-body); }
+    
+    /* Payment Methods */
+    #payment-options { display: none; margin-bottom: 15px; }
+    .payment-btn { width: 100%; background: white; border: 1px solid #ccc; padding: 12px; margin-bottom: 10px; border-radius: 8px; font-family: var(--font-body); cursor: pointer; text-align: left; display: flex; align-items: center; gap: 10px; transition: 0.2s; }
+    .payment-btn:hover, .payment-btn.active { border-color: var(--saffron); box-shadow: 0 0 5px rgba(227,115,64,0.3); }
+    .payment-btn i { font-size: 1.2rem; color: var(--crimson); }
+
+    /* Receipt Overlay */
+    .receipt-modal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9); background: white; padding: 25px; border-radius: 12px; width: 90%; max-width: 400px; box-shadow: var(--shadow); transition: transform 0.3s; color: var(--text-dark); max-height: 90vh; overflow-y: auto;}
+    .overlay.active .receipt-modal { transform: translate(-50%, -50%) scale(1); }
+    .receipt-header { border-bottom: 2px dashed #ddd; padding-bottom: 15px; margin-bottom: 15px; text-align: center; }
+    .receipt-header h2 { font-size: 1.5rem; margin-bottom: 5px; }
+    .receipt-details { font-size: 0.9rem; line-height: 1.6; margin-bottom: 15px; }
+    .receipt-items { border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 10px 0; margin-bottom: 15px; font-size: 0.85rem;}
+    .receipt-item-row { display: flex; justify-content: space-between; margin-bottom: 5px;}
+    .receipt-total { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.1rem; color: var(--crimson); margin-bottom: 20px;}
+
+    /* Track Modal */
+    .modal-center {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9);
+      background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 500px;
+      transition: transform 0.3s;
+    }
+    .overlay.active .modal-center { transform: translate(-50%, -50%) scale(1); }
+    
+    .stepper { display: flex; justify-content: space-between; position: relative; margin-top: 30px; }
+    .stepper::before { content: ''; position: absolute; top: 15px; left: 0; right: 0; height: 3px; background: #eee; z-index: 1; }
+    .step { position: relative; z-index: 2; text-align: center; flex: 1; }
+    .step-icon { width: 30px; height: 30px; background: #eee; border-radius: 50%; margin: 0 auto 10px; display: flex; justify-content: center; align-items: center; color: #999; font-size: 0.8rem; }
+    .step.active .step-icon { background: var(--saffron); color: white; box-shadow: 0 0 10px rgba(227,115,64,0.5); }
+    .step-label { font-size: 0.8rem; font-weight: 500; }
+
+    /* Payment Selection Modal */
+    .payment-selection {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .payment-option-card {
+      background: white;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .payment-option-card:hover, .payment-option-card.active {
+      border-color: var(--saffron);
+      background: rgba(227, 115, 64, 0.05);
+      transform: translateY(-3px);
+    }
+    .payment-option-card i {
+      font-size: 2rem;
+      color: var(--crimson);
+    }
+    .payment-option-card span {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .upi-apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+      display: none; /* Hidden by default */
+    }
+    .upi-app-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .upi-app-btn:hover {
+      background: #f9f9f9;
+      border-color: var(--gold);
+    }
+    .upi-app-btn img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    /* Tracking Input */
+    .track-input-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .track-input-group input {
+      flex: 1;
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: var(--font-body);
+    }
+    .track-results {
+      display: none;
+      margin-top: 25px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav id="navbar">
+    <a href="#" class="logo"><i class="fa-solid fa-om"></i> Balaji Foods</a>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#story">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#testimonials">Reviews</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="openTrackModal()" title="Track Order">
+        <i class="fa-solid fa-truck-fast"></i>
+      </button>
+      <button class="icon-btn" onclick="openCart()" title="View Cart">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero" class="hero">
+    <canvas id="bg-canvas"></canvas>
+    <div class="hero-content gsap-fade-up">
+      <div class="hero-text">
+        <h1>Celebrate Diwali with <br><span>Royal Flavours</span></h1>
+        <p>Experience the authentic taste of Maharashtra. Handcrafted festive delicacies made with pure ghee, premium ingredients, and generations of love.</p>
+        <a href="#menu" class="btn">Explore Menu <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i></a>
+      </div>
+      <div class="hero-image-wrapper">
+        <img src="hero_new.png" alt="Diwali Platter" class="hero-image" onerror="this.src='faral.jpg'">
+        <div class="floating-badge">
+          <i class="fa-solid fa-star" style="color:var(--saffron)"></i> 100% Pure Ghee
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story" class="story-section">
+    <div class="story-grid gsap-fade-up">
+      <div>
+        <div class="section-header" style="text-align: left; margin-bottom: 20px;">
+          <h2>The Heritage of Taste</h2>
+          <div class="section-divider" style="margin: 0;"></div>
+        </div>
+        <p style="margin-bottom: 15px;">At Balaji Foods, we believe that every festival is incomplete without the authentic aroma of homemade sweets and savouries.</p>
+        <p>Our recipes have been passed down through generations. We source the finest saffron, pure ghee, and highest quality flour to ensure every bite takes you back to the golden days of traditional celebrations.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div style="background: white; padding: 20px; border-radius: 15px; text-align: center; box-shadow: var(--shadow);">
+          <i class="fa-solid fa-leaf story-icon"></i>
+          <h4>Natural Ingredients</h4>
+          <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">No artificial preservatives or colours.</p>
+        </div>
+        <div style="background: white; padding: 20px; border-radius: 15px; text-align: center; box-shadow: var(--shadow);">
+          <i class="fa-solid fa-fire-burner story-icon"></i>
+          <h4>Handcrafted</h4>
+          <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Made fresh daily in small batches.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="menu-section">
+    <div class="section-header gsap-fade-up">
+      <h2>Our Festive Collection</h2>
+      <div class="section-divider"></div>
+    </div>
+    
+    <div class="tabs gsap-fade-up">
+      <button class="tab-btn active" data-filter="all">All</button>
+      <button class="tab-btn" data-filter="savory">Savory</button>
+      <button class="tab-btn" data-filter="sweet">Sweet</button>
+      <button class="tab-btn" data-filter="gift">Gift Boxes</button>
+    </div>
+
+    <!-- Product Data injected via JS -->
+    <div class="products-grid" id="products-container"></div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="testimonials">
+    <div class="section-header gsap-fade-up">
+      <h2>Voices of Joy</h2>
+      <div class="section-divider"></div>
+      <p style="margin-top:15px; opacity: 0.8;">Trusted by families across India</p>
+    </div>
+    <div class="test-grid gsap-fade-up">
+      <div class="test-card">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"The Chivda is perfectly spiced and the Besan Ladoo melts in the mouth! Reminds me of my grandmother's cooking."</p>
+        <h4 style="margin-top: 15px; color: var(--gold-light); font-family: var(--font-body);">- Ananya S.</h4>
+      </div>
+      <div class="test-card">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+        <p>"Ordered the Royal Gift Box for corporate gifting. The packaging was premium and the snacks were extremely fresh."</p>
+        <h4 style="margin-top: 15px; color: var(--gold-light); font-family: var(--font-body);">- Rahul D.</h4>
+      </div>
+      <div class="test-card">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"First time ordering online for Diwali faral and I am not disappointed. Shankarpali had the perfect crunch."</p>
+        <h4 style="margin-top: 15px; color: var(--gold-light); font-family: var(--font-body);">- Priya M.</h4>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo"><i class="fa-solid fa-om"></i> Balaji Foods</div>
+    <p>Authentic Recipes. Pure Ingredients.</p>
+    <div style="margin: 20px 0; font-size: 1.5rem; display: flex; justify-content: center; gap: 15px;">
+      <i class="fa-brands fa-instagram" style="color:var(--gold);"></i>
+      <i class="fa-brands fa-facebook" style="color:var(--gold);"></i>
+      <i class="fa-brands fa-whatsapp" style="color:var(--gold);"></i>
+    </div>
+    <p style="font-size: 0.8rem; opacity: 0.7;">© 2025 Balaji Foods. Made for Diwali.</p>
+  </footer>
+
+  <!-- Cart Side Panel Overlay -->
+  <div class="overlay" id="cart-overlay">
+    <div class="side-panel">
+      <div class="panel-header">
+        <h2>Your Cart</h2>
+        <button class="close-btn" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="cart-items" id="cart-items-container">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cart-total-price">₹0</span>
+        </div>
+        
+        <div id="delivery-form">
+          <input type="text" id="cust-name" placeholder="Full Name" required>
+          <textarea id="cust-address" rows="2" placeholder="Complete Delivery Address" required></textarea>
+        </div>
+
+        <div id="payment-options">
+          <h4 style="margin-bottom:10px;">Select Payment Method</h4>
+          <button class="payment-btn" id="btn-pay-upi" onclick="selectPayment('UPI')"><i class="fa-brands fa-google-pay"></i> UPI (GPay, PhonePe, Paytm)</button>
+          <button class="payment-btn" id="btn-pay-cod" onclick="selectPayment('COD')"><i class="fa-solid fa-money-bill-1-wave"></i> Cash on Delivery (COD)</button>
+        </div>
+
+        <button class="btn" style="width:100%; margin-bottom: 10px;" id="checkout-start-btn" onclick="showCheckoutOptions()">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Payment Modal -->
+  <div class="overlay" id="payment-modal-overlay">
+    <div class="modal-center">
+      <button class="close-btn" style="position:absolute; top:15px; right:15px; color:var(--text-dark);" onclick="closePaymentModal()"><i class="fa-solid fa-xmark"></i></button>
+      <h2 style="margin-bottom: 10px;">Select Payment Method</h2>
+      <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">Total Amount: <span id="payment-amount-display" style="font-weight:bold; color:var(--crimson);">₹0</span></p>
+      
+      <div class="payment-selection">
+        <div class="payment-option-card" id="card-upi" onclick="toggleUPIDetails()">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+          <span>Pay via UPI</span>
+        </div>
+        <div class="payment-option-card" id="card-cod" onclick="confirmPayment('COD')">
+          <i class="fa-solid fa-money-bill-1-wave"></i>
+          <span>Cash on Delivery</span>
+        </div>
+      </div>
+
+      <div class="upi-apps-grid" id="upi-apps-container">
+        <div class="upi-app-btn" onclick="confirmPayment('UPI', 'Google Pay')">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Pay_Logo_%282020%29.svg" alt="GPay">
+          <span>Google Pay</span>
+        </div>
+        <div class="upi-app-btn" onclick="confirmPayment('UPI', 'PhonePe')">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/PhonePe_Logo.png" alt="PhonePe">
+          <span>PhonePe</span>
+        </div>
+        <div class="upi-app-btn" onclick="confirmPayment('UPI', 'Paytm')">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Paytm_Logo_%28standalone%29.svg" alt="Paytm">
+          <span>Paytm</span>
+        </div>
+        <div class="upi-app-btn" onclick="confirmPayment('UPI', 'Other')">
+          <i class="fa-solid fa-qrcode" style="font-size: 1.2rem; color: #555;"></i>
+          <span>Other / QR</span>
+        </div>
+      </div>
+
+      <div id="upi-qr-display" style="display:none; text-align:center; padding: 20px; margin-top: 15px; background: #fefefe; border: 1px dashed var(--gold); border-radius: 12px;">
+        <p style="font-size: 0.85rem; margin-bottom: 10px;">Scan this QR to pay directly</p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=connectaradhya@okaxis&pn=Balaji%20Foods" id="upi-qr-img" alt="UPI QR" style="width: 150px; height: 150px; margin-bottom: 10px;">
+        <p style="font-size: 0.8rem; color: #777;">UPI ID: connectaradhya@okaxis</p>
+        <button class="btn-outline" style="width:100%; margin-top: 15px; padding: 8px;" onclick="generateReceipt('UPI')">I have sent the payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track Order Overlay -->
+  <div class="overlay" id="track-overlay">
+    <div class="modal-center" style="position: relative;">
+      <button class="close-btn" style="position:absolute; top:15px; right:15px; color:var(--text-dark);" onclick="closeTrackModal()"><i class="fa-solid fa-xmark"></i></button>
+      <h2 style="margin-bottom: 5px;">Track Your Joy</h2>
+      <div class="track-input-group">
+        <input type="text" id="track-id-input" placeholder="Enter Order ID (e.g. #BF-1234)">
+        <button class="btn" onclick="trackOrder()" style="padding: 10px 20px;">Track</button>
+      </div>
+      
+      <div class="track-results" id="track-results">
+        <p style="font-size: 0.9rem; color: #666; margin-top: 15px;" id="track-order-id-display">Order ID: #BF-9824</p>
+        
+        <div class="stepper">
+          <div class="step" id="step-1">
+            <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+            <div class="step-label">Placed</div>
+          </div>
+          <div class="step" id="step-2">
+            <div class="step-icon"><i class="fa-solid fa-fire-burner"></i></div>
+            <div class="step-label">Preparing</div>
+          </div>
+          <div class="step" id="step-3">
+            <div class="step-icon"><i class="fa-solid fa-truck"></i></div>
+            <div class="step-label">Dispatched</div>
+          </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 15px; background: rgba(227,115,64,0.1); border-radius: 10px; font-size:0.9rem;">
+          <strong>Status:</strong> <span id="track-status-text">Your order is being prepared!</span><br>
+          <strong>Est. Delivery:</strong> <span id="track-eta-text">Tomorrow by 5:00 PM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Overlay -->
+  <div class="overlay" id="receipt-overlay">
+    <div class="receipt-modal">
+      <button class="close-btn" style="position:absolute; top:10px; right:15px; color:var(--text-dark);" onclick="closeReceipt()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="receipt-header">
+        <i class="fa-solid fa-circle-check" style="color: #25D366; font-size: 2.5rem; margin-bottom: 10px;"></i>
+        <h2>Order Receipt</h2>
+        <p style="font-size: 0.8rem; color: #777;" id="receipt-date"></p>
+      </div>
+      <div class="receipt-details">
+        <strong>Name:</strong> <span id="r-name"></span><br>
+        <strong>Address:</strong> <span id="r-addr"></span><br>
+        <strong>Payment Mode:</strong> <span id="r-mode"></span>
+      </div>
+      <div class="receipt-items" id="r-items"></div>
+      <div class="receipt-total">
+        <span>Total Amount:</span>
+        <span id="r-total"></span>
+      </div>
+      <button class="btn" style="width: 100%; background: #25D366; box-shadow: 0 4px 15px rgba(37,211,102,0.3);" onclick="sendWhatsAppOrder()"><i class="fa-brands fa-whatsapp"></i> Confirm & Send via WhatsApp</button>
+      <p style="font-size:0.75rem; color:#888; text-align:center; margin-top:10px;">Screenshot this receipt for your records.</p>
+    </div>
+  </div>
+
+  <style>
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+  </style>
+
+  <!-- Libraries -->
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- PayPal SDK (Using sandbox client ID for testing. Currency set to USD as INR is restricted in test for some accounts, conversion handled in JS) -->
+  <script src="https://www.paypal.com/sdk/js?client-id=test&currency=USD"></script>
+
+  <script>
+    // --- Products Data ---
+    // Note for real usage: images fallback to original if new ones are missing
+    const products = [
+      { id: 'p1', title: 'Spicy Chivda', desc: 'Crunchy, spicy, perfect for evenings.', price: 120, img: 'chivda_new.png', category: 'savory', fallback: 'chivda.jpg', unit: '250g' },
+      { id: 'p2', title: 'Besan Ladoo', desc: 'Sweet, aromatic, pure ghee roasted.', price: 150, img: 'ladoo.jpg', category: 'sweet', fallback: 'ladoo.jpg', unit: '6 pcs' },
+      { id: 'p3', title: 'Shankarpali', desc: 'Golden bites of joy, crispy & sweet.', price: 100, img: 'shankarpali.jpg', category: 'sweet', fallback: 'shankarpali.jpg', unit: '200g' },
+      { id: 'p4', title: 'Royal Gift Box', desc: 'Assorted premium faral in a silk box.', price: 850, img: 'gift_box_new.png', category: 'gift', fallback: 'faral.jpg', unit: '1 Box' },
+      { id: 'p5', title: 'Bhajani Chakli', desc: 'Crispy authentic spiked chakli.', price: 140, img: 'faral.jpg', category: 'savory', fallback: 'faral.jpg', unit: '200g' },
+      { id: 'p6', title: 'Chocolate', desc: 'Sweet treats for everyone.', price: 5, img: 'Chocolate.jpg', category: 'sweet', fallback: 'Chocolate.jpg', unit: '1 pc' }
+    ];
+
+    // --- State ---
+    let cart = [];
+    let selectedPaymentMode = '';
+    const whatsappNum = "919284911237";
+    const exchangeRate = 83; // Approx INR to USD
+
+    // --- DOM Elements ---
+    const productsContainer = document.getElementById('products-container');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const cartCountEl = document.getElementById('cart-count');
+    const cartItemsContainer = document.getElementById('cart-items-container');
+    const cartTotalEl = document.getElementById('cart-total-price');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const trackOverlay = document.getElementById('track-overlay');
+    const btnCheckout = document.getElementById('checkout-start-btn');
+    const paymentOptions = document.getElementById('payment-options');
+    const deliveryForm = document.getElementById('delivery-form');
+    const receiptOverlay = document.getElementById('receipt-overlay');
+
+    // --- init ---
+    function renderProducts(filter = 'all') {
+      productsContainer.innerHTML = '';
+      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+      
+      filtered.forEach((p, index) => {
+        const card = document.createElement('div');
+        card.className = 'product-card gsap-product';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" class="product-img" onerror="this.src='${p.fallback}'">
+          <div class="product-info">
+            <div class="product-title">${p.title}</div>
+            <p class="product-desc">${p.desc}</p>
+            <span class="product-price">₹${p.price} <span style="font-size:0.8rem;color:#777;font-weight:normal">/ ${p.unit}</span></span>
+            <button class="btn add-to-cart-btn" onclick="addToCart('${p.id}')">Add to Cart</button>
+          </div>
+        `;
+        productsContainer.appendChild(card);
+      });
+      
+      // Re-trigger scroll animations for new elements
+      ScrollTrigger.refresh();
+    }
+
+    renderProducts();
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(btn.getAttribute('data-filter'));
+      });
+    });
+
+    // --- Cart Logic ---
+    function openCart() { cartOverlay.classList.add('active'); updateCartUI(); }
+    function closeCart() { cartOverlay.classList.remove('active'); resetCheckoutUI(); }
+    function openTrackModal() { trackOverlay.classList.add('active'); }
+    function closeTrackModal() { trackOverlay.classList.remove('active'); }
+    function closeReceipt() { receiptOverlay.classList.remove('active'); }
+    
+    // Close overlays on clicking outside
+    document.querySelectorAll('.overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if(e.target === overlay) { 
+          overlay.classList.remove('active'); 
+          if(overlay.id === 'cart-overlay' || overlay.id === 'payment-modal-overlay') {
+            resetCheckoutUI(); 
+          }
+        }
+      });
+    });
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) { existing.qty += 1; } else { cart.push({...product, qty: 1}); }
+      updateCartUI();
+      // small pop effect on cart icon
+      cartCountEl.style.transform = 'scale(1.5)';
+      setTimeout(() => cartCountEl.style.transform = 'scale(1)', 200);
+      openCart();
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if(!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) { cart = cart.filter(i => i.id !== id); }
+      updateCartUI();
+    }
+    
+    function removeItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+
+    function getCartTotal() { return cart.reduce((sum, item) => sum + (item.price * item.qty), 0); }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartCountEl.textContent = totalQty;
+      
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p style="text-align:center; color:#999; margin-top:50px;">Your cart is empty.</p>';
+        btnCheckout.style.display = 'none';
+        cartTotalEl.textContent = '₹0';
+        return;
+      }
+      
+      btnCheckout.style.display = 'block';
+      let html = '';
+      cart.forEach(item => {
+        html += `
+          <div class="cart-item">
+            <img src="${item.img}" onerror="this.src='${item.fallback}'" alt="">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.title}</div>
+              <div class="cart-item-price">₹${item.price}</div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="updateQty('${item.id}', -1)">-</button>
+                <span style="font-size:0.9rem; font-weight:600;">${item.qty}</span>
+                <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+              </div>
+            </div>
+            <button class="remove-btn" onclick="removeItem('${item.id}')"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        `;
+      });
+      cartItemsContainer.innerHTML = html;
+      cartTotalEl.textContent = '₹' + getCartTotal();
+    }
+
+    // --- Checkout & Payment Flow ---
+    const paymentModalOverlay = document.getElementById('payment-modal-overlay');
+    const paymentAmountDisplay = document.getElementById('payment-amount-display');
+    const upiAppsContainer = document.getElementById('upi-apps-container');
+    const upiQRDisplay = document.getElementById('upi-qr-display');
+    const upiQRImg = document.getElementById('upi-qr-img');
+
+    function resetCheckoutUI() {
+      deliveryForm.style.display = 'none';
+      btnCheckout.style.display = 'block';
+      btnCheckout.textContent = 'Checkout';
+      btnCheckout.onclick = showCheckoutOptions;
+      selectedPaymentMode = '';
+      
+      // Clear inputs if needed (optional, maybe keep for UX unless order finish)
+    }
+
+    function showCheckoutOptions() {
+      if(cart.length === 0) return;
+      deliveryForm.style.display = 'block';
+      btnCheckout.textContent = 'Confirm Delivery Details';
+      btnCheckout.onclick = openPaymentModal;
+    }
+
+    function openPaymentModal() {
+      const name = document.getElementById('cust-name').value.trim();
+      const addr = document.getElementById('cust-address').value.trim();
+      
+      if(!name || !addr) {
+        alert("Please provide your name and delivery address.");
+        return;
+      }
+      
+      paymentAmountDisplay.textContent = '₹' + getCartTotal();
+      paymentModalOverlay.classList.add('active');
+      
+      // Reset payment modal state
+      upiAppsContainer.style.display = 'none';
+      upiQRDisplay.style.display = 'none';
+      document.getElementById('card-upi').classList.remove('active');
+      document.getElementById('card-cod').classList.remove('active');
+    }
+
+    function closePaymentModal() {
+      paymentModalOverlay.classList.remove('active');
+    }
+
+    function toggleUPIDetails() {
+      const isVisible = upiAppsContainer.style.display === 'grid';
+      upiAppsContainer.style.display = isVisible ? 'none' : 'grid';
+      upiQRDisplay.style.display = 'none';
+      document.getElementById('card-upi').classList.add('active');
+      document.getElementById('card-cod').classList.remove('active');
+    }
+
+    function confirmPayment(mode, subMethod = '') {
+      selectedPaymentMode = mode;
+      const totalINR = getCartTotal();
+      
+      if(mode === 'UPI') {
+        if(subMethod && subMethod !== 'Other') {
+          // Simulate UPI Intent
+          const upiId = "connectaradhya@okaxis";
+          const upiURL = `upi://pay?pa=${upiId}&pn=Balaji%20Foods&am=${totalINR}&cu=INR`;
+          
+          // On mobile, this would trigger the app. On desktop, we show QR.
+          if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+            window.location.href = upiURL;
+            setTimeout(() => {
+                // If it didn't redirect, show QR or ask to confirm
+                alert(`Proceed to ${subMethod} to pay ₹${totalINR}. Click 'I have sent the payment' after finishing.`);
+                generateReceipt('UPI');
+            }, 500);
+          } else {
+            // Desktop: Show QR
+            upiAppsContainer.style.display = 'none';
+            upiQRDisplay.style.display = 'block';
+            upiQRImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiURL)}`;
+          }
+        } else if(subMethod === 'Other') {
+          upiAppsContainer.style.display = 'none';
+          upiQRDisplay.style.display = 'block';
+          const upiURL = `upi://pay?pa=connectaradhya@okaxis&pn=Balaji%20Foods&am=${totalINR}&cu=INR`;
+          upiQRImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiURL)}`;
+        }
+      } else {
+        closePaymentModal();
+        generateReceipt('COD');
+      }
+    }
+
+    function generateReceipt(mode) {
+      // Close all modals and open receipt
+      cartOverlay.classList.remove('active');
+      paymentModalOverlay.classList.remove('active');
+      receiptOverlay.classList.add('active');
+
+      const name = document.getElementById('cust-name').value.trim();
+      const addr = document.getElementById('cust-address').value.trim();
+      const totalINR = getCartTotal();
+
+      document.getElementById('receipt-date').textContent = new Date().toLocaleString();
+      document.getElementById('r-name').textContent = name;
+      document.getElementById('r-addr').textContent = addr;
+      document.getElementById('r-mode').innerHTML = mode === 'UPI' ? '<span style="color:green"><i class="fa-brands fa-google-pay"></i> Paid via UPI</span>' : '<span style="color:var(--crimson)"><i class="fa-solid fa-money-bill-1-wave"></i> Cash on Delivery</span>';
+      
+      let itemsHtml = '';
+      cart.forEach(item => {
+        itemsHtml += `<div class="receipt-item-row"><span>${item.qty}x ${item.title}</span><span>₹${item.price * item.qty}</span></div>`;
+      });
+      document.getElementById('r-items').innerHTML = itemsHtml;
+      document.getElementById('r-total').textContent = `₹${totalINR}`;
+    }
+
+    // --- Order Tracking Logic ---
+    function trackOrder() {
+      const trackId = document.getElementById('track-id-input').value.trim();
+      if(!trackId) {
+        alert("Please enter an Order ID.");
+        return;
+      }
+
+      const results = document.getElementById('track-results');
+      results.style.display = 'block';
+      document.getElementById('track-order-id-display').textContent = `Order ID: ${trackId.startsWith('#') ? trackId : '#' + trackId}`;
+
+      // Reset steps
+      document.querySelectorAll('.step').forEach(s => {
+        s.classList.remove('active');
+        s.style.animation = 'none';
+      });
+
+      // Simulation logic based on ID
+      const seed = trackId.length;
+      if(seed % 3 === 0) {
+        document.getElementById('step-1').classList.add('active');
+        document.getElementById('track-status-text').textContent = "Order Placed! Waiting for kitchen to start.";
+        document.getElementById('track-eta-text').textContent = "In 2 days";
+      } else if (seed % 3 === 1) {
+        document.getElementById('step-1').classList.add('active');
+        document.getElementById('step-2').classList.add('active');
+        document.getElementById('step-2').style.animation = 'pulse 2s infinite';
+        document.getElementById('track-status-text').textContent = "Cooking in progress! Our chefs are working their magic.";
+        document.getElementById('track-eta-text').textContent = "Tomorrow by 6:00 PM";
+      } else {
+        document.querySelectorAll('.step').forEach(s => s.classList.add('active'));
+        document.getElementById('track-status-text').textContent = "Out for Delivery! The snacks are on their way.";
+        document.getElementById('track-eta-text').textContent = "Today by 8:00 PM";
+      }
+    }
+
+    function sendWhatsAppOrder() {
+      const name = document.getElementById('cust-name').value.trim();
+      const addr = document.getElementById('cust-address').value.trim();
+      let itemsList = cart.map(i => `${i.qty}x ${i.title}`).join('\n');
+      const totalINR = getCartTotal();
+      
+      const paymentStatus = selectedPaymentMode === 'UPI' ? 'PAID via UPI' : 'Cash on Delivery (COD)';
+      
+      const msg = `*New Order* 🪔\n\n`+
+                  `*Name:* ${name}\n`+
+                  `*Address:* ${addr}\n\n`+
+                  `*Items:*\n${itemsList}\n\n`+
+                  `*Total:* ₹${totalINR}\n`+
+                  `*Payment Mode:* ${paymentStatus}\n\n`+
+                  `Please confirm my order.`;
+                  
+      const encoded = encodeURIComponent(msg);
+      window.open(`https://wa.me/${whatsappNum}?text=${encoded}`, '_blank');
+      
+      // clear cart
+      cart = [];
+      closeReceipt();
+      resetCheckoutUI();
+    }
+
+
+    // --- GSAP Animations ---
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Animate sections fading up
+    gsap.utils.toArray('.gsap-fade-up').forEach(element => {
+      gsap.from(element, {
+        scrollTrigger: { trigger: element, start: "top 85%", toggleActions: "play none none reverse" },
+        y: 40, opacity: 0, duration: 0.8, ease: "power2.out"
+      });
+    });
+
+    // --- Three.js Gold Dust Effect ---
+    const canvas = document.getElementById('bg-canvas');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const particlesGeometry = new THREE.BufferGeometry();
+    const particlesCount = window.innerWidth < 768 ? 200 : 500; // fewer particles on mobile
+    const posArray = new Float32Array(particlesCount * 3);
+    
+    for(let i = 0; i < particlesCount * 3; i++) {
+        posArray[i] = (Math.random() - 0.5) * 15; // Spread
+    }
+    
+    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    
+    // Create a circular particle texture
+    const createCircleTexture = () => {
+        const matCanvas = document.createElement('canvas');
+        matCanvas.width = 32; matCanvas.height = 32;
+        const ctx = matCanvas.getContext('2d');
+        ctx.beginPath();
+        ctx.arc(16, 16, 14, 0, 2 * Math.PI);
+        ctx.fillStyle = '#D4AF37'; // Gold
+        ctx.fill();
+        return new THREE.CanvasTexture(matCanvas);
+    };
+
+    const material = new THREE.PointsMaterial({
+        size: 0.05,
+        map: createCircleTexture(),
+        transparent: true,
+        opacity: 0.8,
+        blending: THREE.AdditiveBlending
+    });
+    
+    const particlesMesh = new THREE.Points(particlesGeometry, material);
+    scene.add(particlesMesh);
+    
+    camera.position.z = 3;
+
+    // Mouse Interaction
+    let mouseX = 0; let mouseY = 0;
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX / window.innerWidth - 0.5;
+        mouseY = e.clientY / window.innerHeight - 0.5;
+    });
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+        requestAnimationFrame(animate);
+        const elapsedTime = clock.getElapsedTime();
+        
+        particlesMesh.rotation.y = elapsedTime * 0.05;
+        particlesMesh.rotation.x = elapsedTime * 0.02;
+        
+        // Gentle follow mouse
+        particlesMesh.rotation.y += mouseX * 0.1;
+        particlesMesh.rotation.x += mouseY * 0.1;
+
+        renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+  </script>
+</body>
+</html>
